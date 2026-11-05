@@ -12,7 +12,7 @@ export const education: EducationItem[] = [
     period: "Aug 2023 – Jun 2027 (expected)",
     degree: "B.S. in Electrical Engineering, Double Major in Physics · GPA 4.12/4.30",
     details: [
-      "Coursework: Machine Learning, Deep Learning, Computer Vision, Probability and Statistics, Linear Algebra, Signals and Systems",
+      "Coursework: Machine Learning, Deep Learning, Computer Vision, Probability and Statistics, Linear Algebra, Signals and Systems, Algorithms, Data Structures, Web Programming",
     ],
     logo: "/images/schools/ntu.webp",
   },
