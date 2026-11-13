@@ -40,12 +40,14 @@ Run `npm run build && npm run check` before pushing. To guard against an unpubli
 
 ## Updating the CV
 
-The site serves `public/cv/Yu-Heng_Lai_CV.pdf`, a web copy of the research resume without unpublished project names. After changing the resume:
+The site serves `public/cv/Yu-Heng_Lai_CV.pdf`, copied from `../Resume:CV/Research/resume_research_tw.pdf` (the research resume with the Taiwan contact number). Keep the public filename stable so existing CV links continue to work.
 
-1. Apply the same change to `resume_research_web.tex`, which sits next to the original `.tex` outside this repository, keeping unpublished project names out.
-2. Compile it with `pdflatex resume_research_web.tex`.
-3. Check that the PDF is one page and contains no unpublished names: `pdfinfo resume_research_web.pdf | grep Pages` should report 1 page, and each of `pdftotext resume_research_web.pdf - | grep -ci "<name>"`, `pdfinfo resume_research_web.pdf | grep -ci "<name>"`, and `pdfinfo -url resume_research_web.pdf | grep -ci "<name>"` (link targets) should print `0`.
-4. Copy the PDF to `public/cv/Yu-Heng_Lai_CV.pdf` and push.
+After changing the resume:
+
+1. Edit `../Resume:CV/Research/resume_research_tw.tex` and compile it from its directory with `pdflatex resume_research_tw.tex`.
+2. Check that the PDF is one page. Before deployment, review its text, metadata, and link targets for unpublished names using `pdftotext`, `pdfinfo`, and `pdfinfo -url`.
+3. Copy `../Resume:CV/Research/resume_research_tw.pdf` to `public/cv/Yu-Heng_Lai_CV.pdf`.
+4. Run `npm run build` and `npm run check` before deployment; the build also updates the copy in `out/cv/`.
 
 ## Deployment
 
