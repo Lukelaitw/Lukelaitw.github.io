@@ -9,20 +9,23 @@ export function SectionNav({ links }: { links: Link[] }) {
   const [current, setCurrent] = useState<string | null>(null);
 
   useEffect(() => {
-    // A section is current while it crosses a band 20–30% down the window.
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) setCurrent(entry.target.id);
-        }
-      },
-      { rootMargin: "-20% 0px -70% 0px" },
-    );
-    for (const link of links) {
-      const section = document.getElementById(link.href.slice(1));
-      if (section) observer.observe(section);
-    }
-    return () => observer.disconnect();
+    const sections = links.map((link) => document.getElementById(link.href.slice(1)));
+    const update = () => {
+      // Keep short sections active on tall screens, even when the next heading is visible.
+      const cutoff = Math.min(window.innerHeight / 4, 160);
+      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+      const section = atEnd
+        ? sections.at(-1)
+        : sections.findLast((el) => el && el.getBoundingClientRect().top <= cutoff);
+      setCurrent(section?.id ?? null);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
   }, [links]);
 
   return (

@@ -2,6 +2,14 @@ import type { NewsItem } from "./types";
 
 export const news: NewsItem[] = [
   {
+    date: "Dec 2026",
+    text: (
+      <>
+        My <a href="#open-source">first pull requests</a> to JAX and NVIDIA SANA were merged.
+      </>
+    ),
+  },
+  {
     date: "Sep 2026",
     text: "Started my exchange at UC San Diego and joined Prof. Rose Yu’s Spatiotemporal Machine Learning Lab.",
   },

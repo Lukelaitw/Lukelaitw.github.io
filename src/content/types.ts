@@ -22,6 +22,14 @@ export type ResearchItem = {
   description: ReactNode;
 };
 
+export type Contribution = {
+  project: string;
+  repo: string;
+  pr: number;
+  merged: string;
+  description: ReactNode;
+};
+
 export type ImageFile = { src: string; width: number; height: number };
 
 export type Thumbnail =

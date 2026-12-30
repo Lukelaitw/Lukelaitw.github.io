@@ -7,7 +7,7 @@ import { extname, join } from "node:path";
 
 const OUT_DIR = "out";
 // Ids of the <section> elements the page must contain.
-const REQUIRED_SECTIONS = ["news", "research", "projects", "education", "skills"];
+const REQUIRED_SECTIONS = ["news", "research", "open-source", "projects", "education", "skills"];
 const TEXT_EXTENSIONS = new Set([".html", ".txt", ".js", ".css", ".json", ".svg", ".xml"]);
 
 const indexPath = join(OUT_DIR, "index.html");
