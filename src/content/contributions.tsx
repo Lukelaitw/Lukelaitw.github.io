@@ -2,6 +2,19 @@ import type { Contribution } from "./types";
 
 export const contributions: Contribution[] = [
   {
+    project: "JAX",
+    repo: "jax-ml/jax",
+    pr: 43822,
+    merged: "Dec 30, 2026",
+    description: (
+      <>
+        Fixed silent gradient errors in <code>shard_map</code> by tracking how both inputs to{" "}
+        <code>jnp.ldexp</code> vary across devices. Updated <code>jnp.frexp</code> to preserve
+        the input’s sharding on the returned exponent.
+      </>
+    ),
+  },
+  {
     project: "NVIDIA SANA",
     repo: "NVlabs/Sana",
     pr: 642,
