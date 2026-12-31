@@ -3,25 +3,19 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import styles from "./Sidebar.module.css";
 
-// The page header. On wide screens it is the left column and stays in view while the page
-// scrolls; if it is taller than the window, it scrolls until its bottom shows, then stays.
+// Keep the map below the navigation even if the bio wraps or the fonts change.
 export function Sidebar({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const sidebar = ref.current;
-    if (!sidebar) return;
-    const update = () => {
-      sidebar.style.setProperty("--sidebar-top", `${Math.min(0, window.innerHeight - sidebar.offsetHeight)}px`);
-    };
-    // The observer also calls update once when it starts observing.
-    const observer = new ResizeObserver(update);
+    const page = sidebar?.parentElement;
+    if (!sidebar || !page) return;
+    const observer = new ResizeObserver(() => {
+      page.style.setProperty("--header-height", `${sidebar.offsetHeight}px`);
+    });
     observer.observe(sidebar);
-    window.addEventListener("resize", update);
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("resize", update);
-    };
+    return () => observer.disconnect();
   }, []);
 
   return (

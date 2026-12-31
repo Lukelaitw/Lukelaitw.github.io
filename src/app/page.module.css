@@ -1,24 +1,49 @@
 .page {
+  --map-height: 182px;
   max-width: calc(var(--max-width) + 2 * var(--gutter));
   margin: 0 auto;
   padding: 0 var(--gutter);
 }
 
-/* Wide screens: the header becomes a left column beside the sections. */
+/* Stick the header and visitor map together on wide screens, keeping mobile reading order. */
 @media (min-width: 1080px) {
   .page {
+    --map-offset: calc(var(--header-height, 0px) + 24px);
+    --sidebar-top: min(0px, 100vh - var(--map-offset) - var(--map-height) - 48px);
     display: grid;
     grid-template-columns: 400px minmax(0, 1fr);
     column-gap: 80px;
     max-width: calc(1144px + 2 * var(--gutter));
   }
 
-  .content {
+  .page:has(> iframe[hidden]) {
+    --sidebar-top: min(0px, 100vh - var(--header-height, 0px) - 48px);
+  }
+
+  .page > header,
+  .page > iframe {
+    grid-area: 1 / 1 / 3 / 2;
+    position: sticky;
+    align-self: start;
+    top: var(--sidebar-top);
+  }
+
+  .page > iframe {
+    top: calc(var(--sidebar-top) + var(--map-offset));
+    margin: var(--map-offset) 0 0;
+  }
+
+  .page > main,
+  .page > footer {
+    grid-column: 2;
+  }
+
+  .page > main {
     min-width: 0;
     padding-top: 80px;
   }
 
-  .content > main > section:first-child {
+  .page > main > section:first-child {
     margin-top: 0;
   }
 }

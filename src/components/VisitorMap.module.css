@@ -1,0 +1,12 @@
+.map {
+  display: block;
+  max-width: 100%;
+  height: var(--map-height);
+  border: 0;
+  border-radius: 8px;
+  margin: 32px auto 0;
+}
+
+.map[hidden] {
+  display: none;
+}

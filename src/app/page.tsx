@@ -9,6 +9,7 @@ import { Research } from "@/components/Research";
 import { SectionNav } from "@/components/SectionNav";
 import { Sidebar } from "@/components/Sidebar";
 import { Skills } from "@/components/Skills";
+import { VisitorMap } from "@/components/VisitorMap";
 import { contributions } from "@/content/contributions";
 import { education } from "@/content/education";
 import { news } from "@/content/news";
@@ -36,18 +37,17 @@ export default function Home() {
         <Intro profile={profile} />
         <SectionNav links={navLinks} />
       </Sidebar>
-      <div className={styles.content}>
-        <main>
-          <News items={news} />
-          <Publications items={publications} selfName={profile.name} />
-          <Research items={research} />
-          <OpenSource items={contributions} />
-          <Projects items={projects} />
-          <Education items={education} />
-          <Skills groups={skills} />
-        </main>
-        <Footer name={profile.name} />
-      </div>
+      <main>
+        <News items={news} />
+        <Publications items={publications} selfName={profile.name} />
+        <Research items={research} />
+        <OpenSource items={contributions} />
+        <Projects items={projects} />
+        <Education items={education} />
+        <Skills groups={skills} />
+      </main>
+      <VisitorMap />
+      <Footer name={profile.name} />
     </div>
   );
 }
