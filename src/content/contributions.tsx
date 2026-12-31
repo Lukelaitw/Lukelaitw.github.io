@@ -2,6 +2,14 @@ import type { Contribution } from "./types";
 
 export const contributions: Contribution[] = [
   {
+    project: "NVIDIA FLARE",
+    repo: "NVIDIA/NVFlare",
+    pr: 6193,
+    merged: "Dec 31, 2026",
+    description:
+      "Fixed a bug in peer-to-peer training that disabled dropout and froze BatchNorm statistics. Loss evaluation now restores each layer’s previous mode.",
+  },
+  {
     project: "JAX",
     repo: "jax-ml/jax",
     pr: 43822,
