@@ -2,6 +2,19 @@ import type { Contribution } from "./types";
 
 export const contributions: Contribution[] = [
   {
+    project: "JAX",
+    repo: "jax-ml/jax",
+    pr: 43814,
+    merged: "Dec 31, 2026",
+    description: (
+      <>
+        Fixed <code>jnp.linalg.vector_norm</code> to convert integers to floating point before
+        squaring them, preventing integer overflow. Extended the NumPy comparison tests to cover
+        signed and unsigned integers.
+      </>
+    ),
+  },
+  {
     project: "NVIDIA FLARE",
     repo: "NVIDIA/NVFlare",
     pr: 6193,

@@ -5,7 +5,7 @@ export const news: NewsItem[] = [
     date: "Dec 2026",
     text: (
       <>
-        JAX, NVIDIA SANA, and NVIDIA FLARE merged <a href="#open-source">four of my pull requests</a>.
+        JAX, NVIDIA SANA, and NVIDIA FLARE merged <a href="#open-source">five of my pull requests</a>.
       </>
     ),
   },
