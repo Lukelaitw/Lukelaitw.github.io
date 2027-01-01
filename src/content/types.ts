@@ -22,11 +22,12 @@ export type ResearchItem = {
   description: ReactNode;
 };
 
+type MergedPR = { number: number; merged: string };
+
 export type Contribution = {
   project: string;
   repo: string;
-  pr: number;
-  merged: string;
+  prs: [MergedPR, ...MergedPR[]];
   description: ReactNode;
 };
 
